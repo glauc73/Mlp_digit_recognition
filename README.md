@@ -4,6 +4,10 @@ Perceptron multicamadas escrito em C++, sem bibliotecas de aprendizado de máqui
 
 **Melhor resultado:** 97,46% de acurácia em 8399 imagens de teste (rede 784-256-10, ReLU + softmax).
 
+![Dez exemplos de dígitos manuscritos do conjunto de dados](images/exemplos.png)
+
+*Exemplos do conjunto de dados, ampliados de 28×28 pixels.*
+
 ## Recursos
 
 - Ativações: sigmoid, ReLU, linear, tanh e softmax
