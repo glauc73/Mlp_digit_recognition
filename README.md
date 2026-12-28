@@ -39,10 +39,11 @@ EXPERIMENTOS.md   registro das execuções
 
 1. Baixe o `train.csv` da competição [Digit Recognizer](https://www.kaggle.com/c/digit-recognizer) do Kaggle e coloque em `data/train.csv`.
 
-2. Gere os arquivos de entrada (80% treino, 20% teste, mesma proporção por dígito):
+2. Gere os arquivos de entrada (mesma proporção por dígito):
 
    ```bash
-   python3 src/datset.py
+   python3 src/datset.py       # 80% treino, 20% teste (padrão)
+   python3 src/datset.py 70    # 70% treino, 30% teste (ou 0.7)
    ```
 
 3. Ajuste os parâmetros no cabeçalho de `inputs/in_train.txt` (veja abaixo).

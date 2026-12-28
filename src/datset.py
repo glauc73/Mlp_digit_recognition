@@ -1,10 +1,18 @@
 
 import os
+import sys
 
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from PIL import Image
+
+# uso: python3 src/datset.py [fracao_de_treino]   ex.: 0.7 ou 70 (padrao: 0.8)
+train_frac = float(sys.argv[1]) if len(sys.argv) > 1 else 0.8
+if train_frac > 1:
+    train_frac /= 100
+if not 0 < train_frac < 1:
+    sys.exit("a fracao de treino deve estar entre 0 e 1 (ou entre 1 e 100, em %)")
 
 df = pd.read_csv("data/train.csv")
 #matriz = []
@@ -14,8 +22,9 @@ df = pd.read_csv("data/train.csv")
 #   img.save(f"images/imagem_{i}.png")
 
 
-sample_train = df.groupby("label", group_keys=False).sample(frac=0.8, random_state=69).sample(frac=1, random_state=69)
+sample_train = df.groupby("label", group_keys=False).sample(frac=train_frac, random_state=69).sample(frac=1, random_state=69)
 sample_test = df.drop(index=sample_train.index)
+print(f"treino: {len(sample_train)} | teste: {len(sample_test)}")
 sample_train.to_csv("data/train_sample.csv", index=False)
 sample_test.to_csv("data/test_sample.csv", index=False)
 
