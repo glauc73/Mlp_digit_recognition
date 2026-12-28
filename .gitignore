@@ -1,0 +1,11 @@
+# dados (baixar do Kaggle e gerar com src/datset.py)
+data/
+inputs/
+
+# binários, modelos e saídas
+/train
+/test
+*.bin
+*.log
+resultado*.txt
+__pycache__/
