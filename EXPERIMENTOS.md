@@ -8,7 +8,6 @@ Rede 784-128-10 (execuções 11 e 12: 784-256-10), gradiente descendente com o c
 |---|---|---|---|---|---|---|---|
 | 1 | Tanh + sigmoid | entropia cruzada | 500 | 2.5 | 1000 / 41000 | não anotado | 88,04% |
 | 2 | ReLU + sigmoid | entropia cruzada | 500 | 0.1 | 1000 / 41000 | não anotado | 89,14% |
-| 3 | ReLU + sigmoid | entropia cruzada | 500 | não confirmada | 1000 / 41000 | 0,166 (informado como erro quadrático) | 89,05% |
 | 4 | ReLU + linear | erro quadrático | 500 | 0,2 | 10000 / 32000 | 0,00814 | **94,05%** |
 | 5 | ReLU + linear | erro quadrático | 500 | 0,2 | 33601 / 8399 | 0,00832 | **94,24%** |
 | 6 | ReLU + linear | erro quadrático | 1500 | 0,2 | 33601 / 8399 | 0,00596 | **95,93%** |

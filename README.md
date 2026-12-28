@@ -81,7 +81,6 @@ Histórico completo das execuções. A rede tem uma camada oculta de 128 neurôn
 |---|---|---|---|---|---|---|---|
 | 1 | Tanh + sigmoid | entropia cruzada | 500 | 2.5 | 1000 / 41000 | não anotado | 88,04% |
 | 2 | ReLU + sigmoid | entropia cruzada | 500 | 0.1 | 1000 / 41000 | não anotado | 89,14% |
-| 3 | ReLU + sigmoid | entropia cruzada | 500 | não confirmada | 1000 / 41000 | 0,166 (informado como erro quadrático) | 89,05% |
 | 4 | ReLU + linear | erro quadrático | 500 | 0,2 | 10000 / 32000 | 0,00814 | **94,05%** |
 | 5 | ReLU + linear | erro quadrático | 500 | 0,2 | 33601 / 8399 | 0,00832 | **94,24%** |
 | 6 | ReLU + linear | erro quadrático | 1500 | 0,2 | 33601 / 8399 | 0,00596 | **95,93%** |
@@ -96,7 +95,7 @@ Ao comparar as execuções:
 
 - A divisão entre treino e teste mudou: só as execuções 5 a 12 usam o mesmo conjunto de teste.
 - O erro de treino só é comparável dentro do mesmo tipo de perda. CE/10 é a entropia cruzada média por amostra dividida por 10.
-- Nas execuções com saída sigmoid (1 a 3), o `backward` usa o gradiente do erro quadrático, embora a perda impressa seja a entropia cruzada.
+- Nas execuções com saída sigmoid (1 e 2), o `backward` usa o gradiente do erro quadrático, embora a perda impressa seja a entropia cruzada.
 
 Os parâmetros foram escolhidos observando o próprio conjunto de teste, sem conjunto de validação, então esses números são um pouco otimistas.
 
