@@ -75,18 +75,28 @@ A arquitetura, as ativações e a perda são definidas em `src/train.cpp`.
 
 ## Resultados
 
-Todas as execuções abaixo usam 33601 imagens de treino e 8399 de teste.
+Histórico completo das execuções. A rede tem uma camada oculta de 128 neurônios, exceto onde indicado, e não usa momentum.
 
-| Saída e perda | Neurônios ocultos | Épocas | Taxa | Acurácia |
-|---|---|---|---|---|
-| linear + erro quadrático | 128 | 500 | 0,2 | 94,24% |
-| linear + erro quadrático | 128 | 1500 | 0,2 | 95,93% |
-| softmax + entropia cruzada | 128 | 500 | 1 | 96,36% |
-| softmax + entropia cruzada | 128 | 1500 | 1 | 96,89% |
-| softmax + entropia cruzada | 256 | 500 | 1 | 96,89% |
-| softmax + entropia cruzada | 256 | 1000 | 1 | **97,46%** |
+| # | Ativações (oculta + saída) | Perda | Épocas | Taxa | Treino / teste | Erro final (treino) | Acurácia (teste) |
+|---|---|---|---|---|---|---|---|
+| 1 | Tanh + sigmoid | entropia cruzada | 500 | 2.5 | 1000 / 41000 | não anotado | 88,04% |
+| 2 | ReLU + sigmoid | entropia cruzada | 500 | 0.1 | 1000 / 41000 | não anotado | 89,14% |
+| 3 | ReLU + sigmoid | entropia cruzada | 500 | não confirmada | 1000 / 41000 | 0,166 (informado como erro quadrático) | 89,05% |
+| 4 | ReLU + linear | erro quadrático | 500 | 0,2 | 10000 / 32000 | 0,00814 | **94,05%** |
+| 5 | ReLU + linear | erro quadrático | 500 | 0,2 | 33601 / 8399 | 0,00832 | **94,24%** |
+| 6 | ReLU + linear | erro quadrático | 1500 | 0,2 | 33601 / 8399 | 0,00596 | **95,93%** |
+| 7 | ReLU + softmax | entropia cruzada | 500 | 0,2 | 33601 / 8399 | 0,02313 (CE/10) | 92,96% |
+| 8 | ReLU + softmax | entropia cruzada | 500 | 0,5 | 33601 / 8399 | 0,01272 (CE/10) | **95,56%** |
+| 9 | ReLU + softmax | entropia cruzada | 500 | 1 | 33601 / 8399 | 0,00760 (CE/10) | **96,36%** |
+| 10 | ReLU + softmax | entropia cruzada | 1500 | 1 | 33601 / 8399 | 0,00205 (CE/10) | **96,89%** |
+| 11 | ReLU + softmax (256 neurônios) | entropia cruzada | 500 | 1 | 33601 / 8399 | 0,00649 (CE/10) | **96,89%** |
+| 12 | ReLU + softmax (256 neurônios) | entropia cruzada | 1000 | 1 | 33601 / 8399 | 0,00281 (CE/10) | **97,46%** |
 
-A camada oculta usa ReLU em todas. O histórico completo está em [EXPERIMENTOS.md](EXPERIMENTOS.md).
+Ao comparar as execuções:
+
+- A divisão entre treino e teste mudou: só as execuções 5 a 12 usam o mesmo conjunto de teste.
+- O erro de treino só é comparável dentro do mesmo tipo de perda. CE/10 é a entropia cruzada média por amostra dividida por 10.
+- Nas execuções com saída sigmoid (1 a 3), o `backward` usa o gradiente do erro quadrático, embora a perda impressa seja a entropia cruzada.
 
 Os parâmetros foram escolhidos observando o próprio conjunto de teste, sem conjunto de validação, então esses números são um pouco otimistas.
 
