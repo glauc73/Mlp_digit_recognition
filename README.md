@@ -31,7 +31,6 @@ src/
   datset.py       converte o CSV nos arquivos de entrada
 exemplos.png      exemplos de dígitos
 run.sh            compila, treina e testa
-EXPERIMENTOS.md   registro das execuções
 ```
 
 ## Requisitos
