@@ -25,7 +25,6 @@ src/
   train.cpp       treina e salva o modelo
   test.cpp        carrega o modelo e avalia
   datset.py       converte o CSV nos arquivos de entrada
-  plot.py         gráfico de predição de sin(x) (não usado nos dígitos)
 images/           exemplos de dígitos
 run.sh            compila, treina e testa
 EXPERIMENTOS.md   registro das execuções
